@@ -20,7 +20,17 @@ ecm_add_test(brandingtest.cpp
     NAME_PREFIX "opusfm-"
 )
 target_compile_definitions(brandingtest PRIVATE OPUSFM_LOGO_FILE="${PROJECT_SOURCE_DIR}/src/app/branding/plasma-opus-logo.svg")
+ecm_add_test(confirmprompttest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
 ecm_add_test(startuppresentationtest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+ecm_add_test(startupprofilertest.cpp
     LINK_LIBRARIES opusfm_app Qt6::Test
     NAME_PREFIX "opusfm-"
     GUI
@@ -80,6 +90,7 @@ target_compile_definitions(informationtranslationtest PRIVATE
 )
 
 ecm_add_tests(
+    actionhelptest.cpp
     activityassociationstest.cpp
     activityusagetest.cpp
     adminmodetest.cpp
@@ -89,6 +100,7 @@ ecm_add_tests(
     archivestest.cpp
     arktest.cpp
     atuintest.cpp
+    batchoutcometest.cpp
     batchrenametest.cpp
     batchrenamepresetstest.cpp
     checksumstest.cpp
@@ -96,12 +108,16 @@ ecm_add_tests(
     cloudsynctest.cpp
     cloudsyncrunnertest.cpp
     commandpalettetest.cpp
+    contextmenulayouttest.cpp
     customcommandstest.cpp
     diskimagestest.cpp
     favoritesmodeltest.cpp
     filesplittertest.cpp
+    filenamedisplaytest.cpp
     filetypeplacestest.cpp
+    filtersummarytest.cpp
     foldermetadatatest.cpp
+    foldersizestest.cpp
     foldercolorstest.cpp
     foldergatestest.cpp
     foldercolorrulestest.cpp
@@ -115,6 +131,9 @@ ecm_add_tests(
     indexstatustest.cpp
     kdeconnectsharetest.cpp
     lansharetest.cpp
+    layoutregionstest.cpp
+    listfiltertest.cpp
+    listingstatetest.cpp
     mailhandofftest.cpp
     mailmessagetest.cpp
     mediabackendtest.cpp
@@ -123,6 +142,7 @@ ecm_add_tests(
     keyboardhintstest.cpp
     keymapfiletest.cpp
     kwinscripttest.cpp
+    motiontest.cpp
     mounttabletest.cpp
     libraryscantest.cpp
     libraryarchivetest.cpp
@@ -133,12 +153,15 @@ ecm_add_tests(
     densitytest.cpp
     draftstoretest.cpp
     documentformatstest.cpp
+    documentviewerstest.cpp
     duplicatefindertest.cpp
     editorproviderstest.cpp
     edittoolstest.cpp
     executablestest.cpp
+    extractionspacetest.cpp
     filemanagerrequesttest.cpp
     filepublishtest.cpp
+    imagecomparisontest.cpp
     imageeditingtest.cpp
     imageconversiontest.cpp
     imagedetailstest.cpp
@@ -158,16 +181,19 @@ ecm_add_tests(
     notevaulttest.cpp
     officeappstest.cpp
     operationjobtest.cpp
+    panelextenttest.cpp
     previewcontenttest.cpp
     rclonetest.cpp
     remotemountstest.cpp
     remoteprofilestest.cpp
+    removalselectiontest.cpp
     rsyncsynctest.cpp
     runnermatchestest.cpp
     servicemenustest.cpp
     sharedsearchtest.cpp
     shortcuthintstest.cpp
     shortcutstoragetest.cpp
+    shortcuttooltiptest.cpp
     sessiontest.cpp
     savedpathfilterstest.cpp
     savedsearchestest.cpp
@@ -176,21 +202,36 @@ ecm_add_tests(
     searchlocationstest.cpp
     searchquerytest.cpp
     searchrankingtest.cpp
+    settingspersistencetest.cpp
+    settingssearchtest.cpp
+    settingshelptest.cpp
+    settingspagestest.cpp
+    settingsimpacttest.cpp
+    settingsscopetest.cpp
+    settingsvalidationtest.cpp
     tabcolorstest.cpp
     startuptest.cpp
+    startupprofiletest.cpp
+    statusreadertest.cpp
     stylesheetstest.cpp
     symlinkstest.cpp
     symboliciconstest.cpp
     tabmodeltest.cpp
     taglibrarytest.cpp
     terminalproviderstest.cpp
+    textmatchtest.cpp
+    thumbnailcachetest.cpp
     themeprofilestest.cpp
+    toolbaritemstest.cpp
+    toolbarreferencetest.cpp
     treemaptest.cpp
+    operationhistorytest.cpp
     transferqueuetest.cpp
     traypolicytest.cpp
     vaultsettingstest.cpp
     viewsettingstest.cpp
     wikilinkstest.cpp
+    windowfittest.cpp
     workspaceappearancetest.cpp
     workspacecatalogtest.cpp
     workspacerestoretest.cpp
@@ -226,6 +267,44 @@ ecm_add_test(vimnavigationuitest.cpp
     GUI
 )
 
+ecm_add_test(actionconsistencytest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(interactionregressiontest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(helpviewertest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+target_compile_definitions(helpviewertest PRIVATE OPUSFM_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+
+ecm_add_test(helptopicstest.cpp
+    LINK_LIBRARIES opusfm_core Qt6::Test
+    NAME_PREFIX "opusfm-"
+)
+target_compile_definitions(helptopicstest PRIVATE OPUSFM_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+
+ecm_add_test(workflowaccessibilitytest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+# Opt-in workload measurements (#807); skipped unless OPUSFM_WORKLOADS=1.
+ecm_add_test(workloadbenchmark.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
 ecm_add_test(shortcuthintsuitest.cpp
     LINK_LIBRARIES opusfm_app Qt6::Test
     NAME_PREFIX "opusfm-"
@@ -233,6 +312,90 @@ ecm_add_test(shortcuthintsuitest.cpp
 )
 
 ecm_add_test(yazimodeuitest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingspersistenceuitest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingsdismissaltest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(thumbnailcachewidgettest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingsvalidationuitest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingsdefaultstest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingsrepresentativepagestest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingseffecttest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingsrestoretest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingsaccessibilitytest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingssearchuitest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingslistfiltertest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingsscopeuitest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingsconsistencytest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingsfavoritestest.cpp
     LINK_LIBRARIES opusfm_app Qt6::Test
     NAME_PREFIX "opusfm-"
     GUI
@@ -249,6 +412,48 @@ ecm_add_test(hiddenfoldersuitest.cpp
     NAME_PREFIX "opusfm-"
     GUI
 )
+
+ecm_add_test(removalselectionuitest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::DBus Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(sorthiddenlastuitest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+ecm_add_test(newfolderdroptest.cpp
+    LINK_LIBRARIES opusfm_core Qt6::Test
+    NAME_PREFIX "opusfm-"
+)
+ecm_add_test(moveintonewfolderuitest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(undoredotest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+ecm_add_test(altpropertiesuitest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+ecm_add_test(tabwindowuitest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+find_program(DBUS_RUN_SESSION_EXECUTABLE dbus-run-session)
+if(DBUS_RUN_SESSION_EXECUTABLE)
+    add_test(NAME opusfm-removalselectionui-dbus COMMAND ${DBUS_RUN_SESSION_EXECUTABLE} $<TARGET_FILE:removalselectionuitest>)
+    set_tests_properties(opusfm-removalselectionui-dbus PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+endif()
 
 ecm_add_test(fileencryptiontest.cpp
     LINK_LIBRARIES opusfm_core Qt6::Test
@@ -277,6 +482,18 @@ ecm_add_test(plasmavaultmenutest.cpp
 )
 
 ecm_add_test(galleryeditingtest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(gallerycomparisonuitest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(documentviewersuitest.cpp
     LINK_LIBRARIES opusfm_app Qt6::Test
     NAME_PREFIX "opusfm-"
     GUI
@@ -331,6 +548,12 @@ ecm_add_test(cloudactivitydialogtest.cpp
 )
 
 ecm_add_test(cloudsyncdialogtest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(operationsdialogtest.cpp
     LINK_LIBRARIES opusfm_app Qt6::Test
     NAME_PREFIX "opusfm-"
     GUI
@@ -458,6 +681,18 @@ ecm_add_test(remotepreviewtest.cpp
 )
 
 ecm_add_test(mainwindowtest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(toolbaritemseditortest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(motioneffectstest.cpp
     LINK_LIBRARIES opusfm_app Qt6::Test
     NAME_PREFIX "opusfm-"
     GUI
@@ -667,6 +902,12 @@ ecm_add_test(filtertest.cpp
     GUI
 )
 
+ecm_add_test(filenamedisplayuitest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
 ecm_add_test(tabstest.cpp
     LINK_LIBRARIES opusfm_app Qt6::Test
     NAME_PREFIX "opusfm-"
@@ -678,6 +919,13 @@ ecm_add_test(archivebrowsingtest.cpp
     NAME_PREFIX "opusfm-"
     GUI
 )
+add_dependencies(archivebrowsingtest kio_opus_compressed)
+
+ecm_add_test(compressedfiletest.cpp
+    LINK_LIBRARIES opusfm_core Qt6::Test KF6::Archive KF6::KIOCore
+    NAME_PREFIX "opusfm-"
+)
+add_dependencies(compressedfiletest kio_opus_compressed)
 
 ecm_add_test(archivewritertest.cpp
     LINK_LIBRARIES opusfm_core Qt6::Test KF6::Archive
@@ -695,6 +943,36 @@ ecm_add_test(symbolicappiconstest.cpp
     NAME_PREFIX "opusfm-"
     GUI
 )
+
+ecm_add_test(adaptivelayouttest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(settingslayouttest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+# The same checks at fractional and integer high-DPI scale factors.
+foreach(scale IN ITEMS 1.5 2)
+    add_test(NAME opusfm-settingslayout-scale${scale} COMMAND settingslayouttest)
+    set_tests_properties(opusfm-settingslayout-scale${scale} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${scale}")
+endforeach()
+
+ecm_add_test(fiveregionlayouttest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+
+ecm_add_test(uiconventionstest.cpp
+    LINK_LIBRARIES opusfm_app Qt6::Test
+    NAME_PREFIX "opusfm-"
+    GUI
+)
+target_compile_definitions(uiconventionstest PRIVATE OPUSFM_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 
 if(OPUSFM_RUST_PROTOTYPE)
     ecm_add_test(rustsearchquerytest.cpp
